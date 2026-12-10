@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اشتراک‌گذاری موقعیت مکانی</title>
+</head>
+<body style="font-family:tahoma;text-align:center;padding:35px">
+<h2>اشتراک‌گذاری موقعیت مکانی</h2>
+<p>در صورت تمایل، موقعیت مکانی خود را دریافت و ارسال کنید.</p>
+<button onclick="getLocation()">دریافت موقعیت مکانی</button>
+<p id="result"></p>
+<script>
+function getLocation() {
+ navigator.geolocation.getCurrentPosition(
+ function(p) {
+  const lat=p.coords.latitude;
+  const lon=p.coords.longitude;
+  const link=`https://www.google.com/maps?q=${lat},${lon}`;
+  document.getElementById("result").innerHTML=
+  `موقعیت دریافت شد<br><a href="${link}" target="_blank">مشاهده روی نقشه</a>`;
+  const share=document.createElement("button");
+  share.textContent="ارسال موقعیت";
+  share.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(link));
+  document.getElementById("result").appendChild(share);
+ },
+ function() {
+  alert("دسترسی به موقعیت مکانی داده نشد.");
+ }
+ );
+}
+</script>
+</body>
+</html>
